@@ -34,4 +34,5 @@ export const editarUsuarioSchema = z.object({
   nombre,
   correo,
   contrasenia: z.union([z.literal(''), contrasenia]),
+  rol: z.enum(['user', 'admin']).optional(),
 })
