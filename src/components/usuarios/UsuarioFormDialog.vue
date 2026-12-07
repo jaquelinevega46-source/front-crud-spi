@@ -33,6 +33,7 @@
             :aria-invalid="!!getFieldError('contrasenia')" />
           <p v-if="getFieldError('contrasenia')" class="text-xs text-red-500">{{ getFieldError('contrasenia') }}</p>
         </div> -->
+        
         <div class="space-y-1.5">
           <Label for="u-rol">Rol</Label>
           <select id="u-rol" v-model="form.rol"
