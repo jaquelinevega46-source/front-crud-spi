@@ -64,12 +64,13 @@ export const crearUsuario = async ({ nombre, correo, contrasenia, rol, acceptTer
   }
 };
 
-export const actualizarUsuario = async (id, { nombre, correo, contrasenia }) => {
+export const actualizarUsuario = async (id, { nombre, correo, contrasenia, rol }) => {
   try {
     const response = await axios.put(`/users/${id}`, {
       name: nombre,
       email: correo,
-      ...(contrasenia ? { password: contrasenia } : {}),
+      ...(contrasenia ? { password: contrasenia } : {}), 
+      ...(role ? {role: rol}:{}),
     });
 
     return { ok: true, data: response.data };

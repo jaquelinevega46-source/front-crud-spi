@@ -25,22 +25,37 @@
           <p v-if="getFieldError('correo')" class="text-xs text-red-500">{{ getFieldError('correo') }}</p>
         </div>
 
-        <div class="space-y-1.5">
+        <!-- <div class="space-y-1.5">
           <Label for="u-contrasenia">{{ esEdicion ? 'Nueva contraseña (opcional)' : 'Contraseña' }}</Label>
           <Input id="u-contrasenia" type="password" v-model="form.contrasenia" placeholder="••••••"
             autocomplete="new-password"
             @blur="onBlur('contrasenia')" @input="onInput('contrasenia')"
             :aria-invalid="!!getFieldError('contrasenia')" />
           <p v-if="getFieldError('contrasenia')" class="text-xs text-red-500">{{ getFieldError('contrasenia') }}</p>
+        </div> -->
+        <div class="space-y-1.5">
+          <Label for="u-rol">Rol</Label>
+          <select id="u-rol" v-model="form.rol"
+            :disabled="esEdicion && usuario?.id === authStore.user?.id"
+            class="border-input h-9 w-full rounded-md border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30">
+            <option value="user">Usuario</option>
+            <option value="admin">Administrador</option>
+          </select>
+          <p v-if="esEdicion && usuario?.id === authStore.user?.id" class="text-xs text-theme-muted">
+            No puedes cambiar tu propio rol de administrador.
+          </p>
         </div>
 
-        <div v-if="!esEdicion" class="space-y-1.5">
+        <div class="space-y-1.5">
           <Label for="u-rol">Rol</Label>
           <select id="u-rol" v-model="form.rol"
             class="border-input h-9 w-full rounded-md border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] dark:bg-input/30">
             <option value="user">Usuario</option>
             <option value="admin">Administrador</option>
           </select>
+          <p v-if="esEdicion && usuario?.id === authStore.user?.id" class="text-xs text-theme-muted">
+            NO PUEDES CAMBIAR TU PROPIO ROL
+          </p>
         </div>
       </form>
 
@@ -71,6 +86,9 @@ import { Label } from '@/components/ui/label'
 import { crearUsuario, actualizarUsuario } from '@/api/usuario'
 import { useFormValidation } from '@/composables/useFormValidation'
 import { registroSchema, editarUsuarioSchema } from '@/schemas/usuarioSchema'
+
+import { useAuthStore } from '@/stores/auth'
+const authStore = useAuthStore()
 
 const props = defineProps({
   open: { type: Boolean, default: false },
